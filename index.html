@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Probability Escape</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap'); /* ฟอนต์แนวสยองขวัญ */
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #0a0a0a;
+            color: #eee;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        /* Utility Class สำหรับซ่อนหน้าจอ */
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Main Containers --- */
+        .container-box {
+            background-color: #222;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            border: 2px solid #444;
+            text-align: center;
+        }
+
+        /* --- Cover Screen Styles --- */
+        #cover-title {
+            font-family: 'Special Elite', cursive;
+            color: #ff3333;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .instructions {
+            background-color: #1a1a1a;
+            border-left: 4px solid #ff3333;
+            padding: 15px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .instructions h2 {
+            color: #ff3333;
+            margin-top: 0;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        /* --- Game Screen Styles --- */
+        h1.game-title-small {
+            font-family: 'Special Elite', cursive;
+            color: #ff4c4c;
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        #status-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #333;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+        }
+
+        .hp-text { color: #ff3333; font-size: 1.2em; }
+
+        #story-box {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-left: 4px solid #ff4c4c;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            line-height: 1.7;
+            text-align: left;
+            min-height: 120px;
+        }
+
+        /* --- Input Area Styles --- */
+        #input-container {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type=text] {
+            padding: 12px;
+            font-size: 1.1em;
+            background-color: #333;
+            border: 2px solid #555;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+        }
+        
+        input[type=text]:focus {
+            outline: none;
+            border-color: #ff4c4c;
+        }
+
+        #format-hint {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: -5px;
+        }
+
+        /* --- Buttons --- */
+        .main-btn {
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .main-btn:hover:not(:disabled) {
+            background-color: #ff3333;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.5);
+        }
+
+        .main-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 24px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .feedback-correct { background-color: rgba(76, 175, 80, 0.2); color: #4CAF50; border: 1px solid #4CAF50;}
+        .feedback-wrong { background-color: rgba(255, 76, 76, 0.2); color: #ff4c4c; border: 1px solid #ff4c4c;}
+
+    </style>
+</head>
+<body>
+
+<div id="cover-screen" class="container-box">
+    <h1 id="cover-title">The Probability Escape</h1>
+    <p>ทางออกเดียวคือคณิตศาสตร์... ถ้าคำนวณพลาด คือ <b>ตาย</b></p>
+
+    <div class="instructions">
+        <h2>วิธีเล่น</h2>
+        <ul>
+            <li>คุณจะได้รับบทบาทผู้รอดชีวิตที่ติดอยู่ในสถานการณ์คับขัน</li>
+            <li>ในแต่ละด่าน จะมีโจทย์ปัญหาเกี่ยวกับ <b>ความน่าจะเป็น (Probability)</b> หรือ <b>การเรียงสับเปลี่ยน/จัดหมู่ (Pnr, Cnr)</b></li>
+            <li>คุณต้องคำนวณหาคำตอบและ <b>พิมพ์คำตอบที่ถูกต้อง</b> ลงในช่องว่าง</li>
+            <li><b>ระวัง!</b> หากตอบผิด พลังชีวิตจะลดลง หากพลังชีวิตหมด เกมจบทันที</li>
+        </ul>
+    </div>
+
+    <button id="start-btn" class="main-btn">เข้าสู่เกม</button>
+</div>
+
+
+<div id="game-screen" class="container-box hidden">
+    <h1 class="game-title-small">The Probability Escape</h1>
+    <div id="status-bar">
+        <span>พลังชีวิต: <span id="hp-display" class="hp-text">♥♥♥</span></span>
+        <span>ด่านที่: <span id="stage-display">1</span> / 3</span>
+    </div>
+    
+    <div id="story-box">
+        </div>
+
+    <div id="input-area">
+        <div id="input-container">
+            <input type="text" id="answer-input" placeholder="พิมพ์คำตอบของคุณ..." autocomplete="off">
+            <p id="format-hint"></p> <button id="submit-btn" class="main-btn">ยืนยันคำตอบ</button>
+        </div>
+    </div>
+
+    <div id="feedback"></div>
+</div>
+
+
+<script>
+    // --- ตัวแปรหลักของเกม ---
+    let hp = 3;
+    let currentStage = 0;
+    let isProcessing = false; // ป้องกันการกดซ้ำ
+
+    // --- ข้อมูลด่านต่างๆ (ปรับปรุงใหม่สำหรับแบบเขียนตอบ) ---
+    // correctAnswer: คำตอบที่ถูกต้อง (string)
+    // hintFormat: คำใบ้ว่าจะให้ตอบในรูปแบบไหน
+    const stages = [
+        {
+            story: "คุณลืมตาขึ้นมาในห้องทึบ ประตูเหล็กข้างหน้าถูกล็อค บนโต๊ะมีกุญแจอยู่ 5 ดอก มีข้อความเลือดเขียนไว้ว่า 'กุญแจเสียมี 3 ดอก หยิบได้แค่ 2 ดอกเท่านั้น' <br><br><b>ภารกิจ:</b> จงหาความน่าจะเป็นที่คุณจะหยิบได้กุญแจดีอย่างน้อย 1 ดอก เพื่อไขประตูออกไปได้",
+            correctAnswer: "7/10",
+            hintFormat: "(ตอบเป็นเศษส่วนอย่างต่ำในรูปแบบ a/b)",
+            explanation: "จำนวนวิธีทั้งหมดคือ C(5,2)=10 วิธี วิธีที่จะหยิบได้กุญแจเสียทั้งคู่คือ C(3,2)=3 ดังนั้นวิธีที่หยิบได้กุญแจดีอย่างน้อย 1 ดอก คือ การนำวิธีทั้งหมดลบด้วยวิธีที่เสียทั้งคู่ (10 - 3 = 7 วิธี) ความน่าจะเป็นคือ 7/10"
+        },
+        {
+            story: "คุณรอดจากห้องแรกมาได้! แต่กลับมาเจอห้องนิรภัย รหัสผ่านเป็นตัวเลข 4 หลัก โดยมีเงื่อนไขว่า 'ต้องสร้างจากตัวเลข 1, 2, 3, 4, 5 โดยห้ามใช้เลขซ้ำกัน และรหัสผ่านนั้นต้องเป็นจำนวนคู่'<br><br><b>ภารกิจ:</b> จงหาว่ามีรหัสผ่านที่เป็นไปได้ทั้งหมดกี่วิธี?",
+            correctAnswer: "48",
+            hintFormat: "(ตอบเป็นจำนวนเต็ม)",
+            explanation: "งานนี้ต้องคิดเป็นขั้น: 1) เลือกเลขคู่ใส่หลักหน่วยได้ 2 วิธี (คือเลข 2 หรือ 4) 2) เหลือตัวเลขอีก 4 ตัว นำมาจัดเรียงใส่ 3 หลักที่เหลือได้ P(4,3) = 24 วิธี 3) นำมาคูณกันตามกฎการนับ 2 × 24 = 48 วิธี"
+        },
+        {
+            story: "ประตูสุดท้าย! อากาศในห้องกำลังจะหมด บนโต๊ะมียา 10 ขวด เป็นยาถอนพิษ 4 ขวด และยาพิษ 6 ขวด กลไกประตูบังคับให้คุณสุ่มหยิบยามาผสมกัน 3 ขวด<br><br><b>ภารกิจ:</b> จงหาความน่าจะเป็นที่คุณจะหยิบได้ยาถอนพิษ 2 ขวด และยาพิษ 1 ขวด เพื่อปลดล็อคประตูพอดี",
+            correctAnswer: "3/10",
+            hintFormat: "(ตอบเป็นเศษส่วนอย่างต่ำในรูปแบบ a/b)",
+            explanation: "ใช้กฎการจัดหมู่ (Cnr): วิธีหยิบทั้งหมด C(10,3)=120 วิธี วิธีหยิบยาถอนพิษ 2 ขวดจาก 4 ขวดคือ C(4,2)=6 วิธี และหยิบยาพิษ 1 ขวดจาก 6 ขวดคือ C(6,1)=6 วิธี ดังนั้นเหตุการณ์ที่สนใจคือ 6×6 = 36 วิธี ความน่าจะเป็นคือ 36/120 ทำเป็นเศษส่วนอย่างต่ำได้ 3/10"
+        }
+    ];
+
+    // --- DOM Elements ---
+    const coverScreen = document.getElementById('cover-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const startBtn = document.getElementById('start-btn');
+    const hpDisplay = document.getElementById('hp-display');
+    const stageDisplay = document.getElementById('stage-display');
+    const storyBox = document.getElementById('story-box');
+    const inputArea = document.getElementById('input-area');
+    const answerInput = document.getElementById('answer-input');
+    const formatHint = document.getElementById('format-hint');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedbackEl = document.getElementById('feedback');
+
+    // --- Event Listeners ---
+    startBtn.addEventListener('click', startGame);
+    submitBtn.addEventListener('click', checkAnswer);
+    // เพิ่มให้กด Enter เพื่อส่งคำตอบได้
+    answerInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' && !isProcessing) {
+            checkAnswer();
+        }
+    });
+
+    // --- Functions ---
+
+    function startGame() {
+        coverScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        renderStage();
+    }
+
+    function updateUI() {
+        let hpString = "";
+        for(let i=0; i<hp; i++) hpString += "♥ ";
+        hpDisplay.innerText = hpString;
+        hpDisplay.style.color = hp <= 1 ? "#ff0000" : "#ff3333"; // สีแดงเข้มขึ้นเมื่อเลือดน้อย
+    }
+
+    function renderStage() {
+        if (currentStage >= stages.length) {
+            winGame();
+            return;
+        }
+        
+        isProcessing = false;
+        updateUI();
+        stageDisplay.innerText = currentStage + 1;
+        feedbackEl.innerText = "";
+        feedbackEl.className = ""; // ล้างคลาสสี feedback
+        answerInput.value = ""; // ล้างช่องคำตอบ
+        answerInput.disabled = false;
+        submitBtn.disabled = false;
+
+        const stageData = stages[currentStage];
+        storyBox.innerHTML = stageData.story;
+        formatHint.innerText = stageData.hintFormat;
+        
+        // โฟกัสที่ช่องพิมพ์ทันทีเพื่อให้เริ่มเล่นได้เลย
+        setTimeout(() => answerInput.focus(), 100);
+    }
+
+    function checkAnswer() {
+        if(isProcessing) return;
+
+        const userAnswer = answerInput.value.trim(); // ตัดช่องว่างหน้าหลัง
+        
+        if(userAnswer === "") {
+            feedbackEl.innerText = "กรุณาพิมพ์คำตอบก่อนยืนยัน!";
+            feedbackEl.className = "feedback-wrong";
+            return;
+        }
+
+        isProcessing = true;
+        answerInput.disabled = true;
+        submitBtn.disabled = true;
+
+        const stageData = stages[currentStage];
+
+        // ตรวจคำตอบ (เปรียบเทียบ String โดยตรง)
+        if (userAnswer === stageData.correctAnswer) {
+            // ตอบถูก
+            feedbackEl.innerText = "ถูกต้อง! รอดไปได้อีกด่าน... " + stageData.explanation;
+            feedbackEl.className = "feedback-correct";
+            currentStage++;
+            
+            setTimeout(() => {
+                renderStage();
+            }, 4000); // ให้เวลาอ่านเฉลยนานขึ้นนิดนึงเพราะยาว
+            
+        } else {
+            // ตอบผิด
+            hp--;
+            updateUI();
+            feedbackEl.innerText = "ผิดพลาด! การคำนวณล้มเหลว... " + stageData.explanation;
+            feedbackEl.className = "feedback-wrong";
+            
+            if (hp <= 0) {
+                setTimeout(loseGame, 3000);
+            } else {
+                // ถ้ายังไม่ตาย ให้โอกาสตอบใหม่ในด่านเดิม (หรือจะให้ข้ามด่านก็แก้ตรงนี้ครับ)
+                 setTimeout(() => {
+                    isProcessing = false;
+                    answerInput.disabled = false;
+                    submitBtn.disabled = false;
+                    answerInput.value = "";
+                    answerInput.focus();
+                    feedbackEl.innerText = "ลองคำนวณใหม่อีกครั้ง...";
+                    feedbackEl.className = "";
+                }, 4000);
+            }
+        }
+    }
+
+    function winGame() {
+        storyBox.innerHTML = "<h2>ยินดีด้วย! คุณรอดชีวิต!</h2><p>คุณได้ใช้ตรรกะและความน่าจะเป็นในการเอาตัวรอดจากห้องปิดตายได้อย่างสมบูรณ์แบบ ประตูบานสุดท้ายเปิดออก แสงสว่างสาดส่องเข้ามา...</p>";
+        inputArea.innerHTML = '<button class="main-btn" onclick="location.reload()">เล่นอีกครั้ง</button>';
+        feedbackEl.innerText = "";
+        feedbackEl.className = "";
+    }
+
+    function loseGame() {
+        storyBox.innerHTML = "<h2>GAME OVER</h2><p>พลังชีวิตหมดลงแล้ว... การตัดสินใจที่ผิดพลาดนำไปสู่จุดจบ ความน่าจะเป็นที่จะรอดชีวิตของคุณกลายเป็น 0</p>";
+        inputArea.innerHTML = '<button class="main-btn" onclick="location.reload()">ลองใหม่</button>';
+        feedbackEl.innerText = "";
+        feedbackEl.className = "";
+    }
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
